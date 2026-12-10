@@ -23,6 +23,10 @@
         </div>
     </article>
     {% endfor %}
+
+    {% if not app_view|default(false) and articles_paginator is defined and articles_paginator.num_pages > 1 %}
+        {% include 'pagination.html' %}
+    {% endif %}
 </div>
 
 {% endblock content %}
